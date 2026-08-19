@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Iluminação UI</title>
+    <style>
+        body { font-family: sans-serif; background: #f1f5f9; padding: 40px; display: flex; justify-content: center; align-items: center; min-height: 80vh; }
+        .card { background: white; width: 250px; padding: 30px; border-radius: 12px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="card" id="card">
+        <h3>Efeito de Sombra 3D</h3>
+        <p>Mova o cursor pela tela para simular a direção da luz solar no cartão.</p>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 25;
+            const y = (window.innerHeight / 2 - e.clientY) / 25;
+            card.style.boxShadow = `${x}px ${y}px 20px rgba(0,0,0,0.15)`;
+        });
+    </script>
+</body>
+</html>
